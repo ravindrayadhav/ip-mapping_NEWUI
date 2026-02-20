@@ -1,0 +1,361 @@
+<div class="conatiner-fluid">
+
+    <form class="mt-4" [formGroup]="dynamicFilterFormGroup" appAppFormEnter>
+        <div class="row g-3">
+
+
+            <div class="col-xl-4 col-md-6 col-12" *ngIf="isIMEIMSISDNRequired">
+
+                <div class="mb-3">
+                    <label class="form-label d-block">
+                        <input type="radio" name="subidentity" formControlName="subidentity" value="IMSI"> IMSI
+                        <input type="radio" name="subidentity" formControlName="subidentity" value="MSISDN"
+                            class="ms-2">
+                        MSISDN
+                        <input type="radio" name="subidentity" formControlName="subidentity" value="IMEI" class="ms-2">
+                        IMEI
+                    </label>
+                    <input type="text" formControlName="identityValue" class="form-control mt-2"
+                        placeholder="Enter Value">
+                    <div *ngIf="dynamicFilterFormGroup.get('subidentity')?.hasError('required') && dynamicFilterFormGroup.get('subidentity')?.touched"
+                        class="text-danger">
+                        Please select an identity type
+                    </div>
+                    <div *ngIf="dynamicFilterFormGroup.get('identityValue')?.hasError('required') && dynamicFilterFormGroup.get('identityValue')?.touched"
+                        class="text-danger">
+                        Please enter a value
+                    </div>
+                </div>
+
+
+                <!-- Validation message for input -->
+
+
+
+
+
+
+
+            </div>
+            <div class="col-xl-4 col-md-6 col-12" *ngIf="isOriginatingType">
+                <div class="">
+                    <label class="form-label d-block">
+                        <span class="me-2">Originating Type</span>
+                        <!-- <select  formControlName="origin" (change)="onOriginChange($event)">
+              <option value="" hidden>Select</option>
+              <option value="CGNAT">CGNAT</option>
+              <option value="PGW">PGW</option>
+              <option value="WAP Gateway">WAP Gateway</option>
+              <option value="RADIUS">RADIUS</option>
+              <option value="BRAS">BRAS</option>
+              <option value="Others">Others</option>
+          </select> -->
+                        <!-- <input type="radio" name="origin" formControlName="origin" value="GGSN"> GGSN
+          <input type="radio" name="origin" formControlName="origin" value="PGW" checked class="ms-2"> PGW -->
+                    </label>
+                    <div class="input-group">
+                        <!-- Origin select -->
+                        <select class="form-select" formControlName="origin" (change)="onOriginChange($event)">
+                            <option value="" hidden>Select</option>
+                            <option value="CGNAT">CGNAT</option>
+                            <option value="PGW">PGW</option>
+                            <option value="WAP Gateway">WAP Gateway</option>
+                            <option value="RADIUS">RADIUS</option>
+                            <option value="BRAS">BRAS</option>
+                            <option value="Others">Others</option>
+                        </select>
+
+                        <!-- Dropdown with input -->
+                        <div class="dropdown flex-grow-1">
+                            <button class="btn  dropdown-toggle w-100 text-start" style="border: solid 1px #DEE2E6 ;"
+                                type="button" data-bs-toggle="dropdown">
+                                {{ dynamicFilterFormGroup.get('originatingIp')?.value || 'Select or enter IP' }}
+                            </button>
+
+                            <ul class="dropdown-menu w-100 p-2">
+                                <!-- Searchable input -->
+                                <li>
+                                    <input type="text" class="form-control" placeholder="Type OriginatingIP..."
+                                        formControlName="originatingIp"
+                                        (keyup.enter)="setIp(dynamicFilterFormGroup.get('originatingIp')?.value)">
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+
+                                <!-- IP List -->
+                                <li *ngFor="let ip of originatingIpList">
+                                    <a class="dropdown-item" (click)="setIp(ip)">{{ ip }}</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- <div class="row">
+          <div class="dropdown w-100">
+                <button class="btn w-100  dropdown-toggle" type="button" data-bs-toggle="dropdown" style="border: solid 1px #DEE2E6 ;">
+                  {{ tracerForm.get('originatingIp')?.value || 'Select or enter IP' }}
+                </button>
+
+                <ul class="dropdown-menu w-100 p-2">
+                  <li>
+                    <input type="text" class="form-control"
+                           placeholder="Type OriginatingIP..."
+                           formControlName="originatingIp"
+                           (keyup.enter)="setIp(tracerForm.get('originatingIp')?.value)">
+                  </li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li *ngFor="let ip of originatingIpList">
+                    <a class="dropdown-item" (click)="setIp(ip)">{{ ip }}</a>
+                  </li>
+                </ul>
+              </div>
+
+
+        </div> -->
+                    <!-- <div class="col-6">
+            <select class="form-select"  formControlName="originatingIp" style="margin-top: 0.5rem;">
+              <option value="" hidden>Select</option>
+              <option *ngFor="let ip of originatingIpList" [value]="ip">
+          {{ ip }}
+        </option>
+          </select>
+          </div>
+          <div class="col-6">
+            <input type="text" class="form-control mt-2" formControlName="originatingIp" placeholder="Originating IP">
+          </div> -->
+                    <!-- <input type="text" class="form-control mt-2" formControlName="originatingIp" placeholder="Originating IP"> -->
+                </div>
+            </div>
+            <div class="col-xl-4 col-md-6 col-12" *ngIf="isPrivateIPAddressPort">
+                <div class="mb-3">
+                    <label class="form-label">Private IP Address/Port</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" formControlName="privateIp" placeholder="IP Address">
+                        <span class="input-group-text">:</span>
+                        <input type="text" class="form-control" formControlName="privatePort" placeholder="Port">
+                    </div>
+                </div>
+            </div>
+
+ <div class="col-xl-4 col-md-6 col-12" *ngIf="isRATType">
+                <div class="mb-3">
+                    <label class="form-label">RAT Type</label>
+                    <select class="form-select" formControlName="ratType">
+                        <option value="" hidden>Select</option>
+                        <option>2G</option>
+                        <option>3G</option>
+                        <option>4G</option>
+                        <option>5G</option>
+                    </select>
+                </div>
+            </div>
+
+
+
+
+
+
+            <div class="col-xl-4 col-md-6 col-12" *ngIf="isDestinationIPPortandURL">
+                <!-- Private IP Address/Port -->
+
+
+                <!-- Destination Type Radio Buttons -->
+                <div class="mb-1">
+                    <div class="d-flex gap-4">
+                        <!-- Destination IP / Port -->
+                        <div class="form-check">
+                            <input type="radio" class="form-check-input" id="radioIp" name="destinationType" value="ip"
+                                formControlName="destinationType">
+                            <label class="form-check-label" for="radioIp">Destination IP / Port</label>
+                        </div>
+
+                        <!-- Destination URL -->
+                        <div class="form-check">
+                            <input type="radio" class="form-check-input" id="radioUrl" name="destinationType"
+                                value="url" formControlName="destinationType">
+                            <label class="form-check-label" for="radioUrl">Destination URL</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination IP / Port Input (Shown if "ip" is selected) -->
+                <div class="mb-3" *ngIf="dynamicFilterFormGroup.get('destinationType')?.value === 'ip'">
+
+                    <div class="input-group">
+                        <input type="text" class="form-control" formControlName="destinationIp"
+                            placeholder="IP Address">
+                        <span class="input-group-text">:</span>
+                        <input type="text" class="form-control" formControlName="destinationPort" placeholder="Port">
+                    </div>
+                </div>
+
+                <!-- Destination URL Input (Shown if "url" is selected) -->
+                <div class="mb-3" *ngIf="dynamicFilterFormGroup.get('destinationType')?.value === 'url'">
+
+                    <input type="text" class="form-control" formControlName="destinationUrl"
+                        placeholder="Ex: https://google.com/">
+                </div>
+
+
+            </div>
+
+
+
+            <div class="col-xl-4 col-md-6 col-12" *ngIf="isTranslatedIPAddressPort">
+                <div class="mb-3">
+                    <label class="form-label">Translated IP Address/Port</label>
+                    <div class="input-group">
+                        <input type="text" class="form-control" formControlName="translatedIp" placeholder="IP Address">
+                        <span class="input-group-text">:</span>
+                        <input type="text" class="form-control" formControlName="translatedPort" placeholder="Port">
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 col-12" *ngIf="isStartDateTimetracer">
+
+                <div class="mb-3">
+                    <label class="form-label">Start Date/Time <span class="text-danger">*</span></label>
+                    <div class="input-group custom-datetime">
+                        <input type="date" formControlName="startDate" class="form-control date-input">
+                        <input type="time" formControlName="startTime" class="form-control time-input" step="1">
+                    </div>
+                </div>
+
+
+
+
+
+            </div>
+            <div class="col-xl-3 col-md-6 col-12" *ngIf="isEndDateTimetracer">
+                <div class="mb-3">
+                    <label class="form-label">End Date/Time <span class="text-danger">*</span></label>
+                    <div class="input-group custom-datetime">
+                        <input type="date" formControlName="endDate" class="form-control date-input">
+                        <input type="time" formControlName="endTime" class="form-control time-input" step="1">
+                    </div>
+                </div>
+            </div>
+
+            <!--device management-->
+            <div class="col-xl-4 col-md-6 col-12" *ngIf="isDeviceName">
+                <label class="form-label  ">Device Name</label>
+                <input type="text" class="form-control" placeholder="Enter Device Name" formControlName="deviceName" />
+
+
+            </div>
+              <div class="col-xl-4 col-md-6 col-12" *ngIf="isFeedformat">
+                <label class="form-label   ">Feed Format</label>
+                <select class="form-select" formControlName="feedFormat">
+                    <option value="" hidden>Select</option>
+                    <option>SYLOG</option>
+                    <option>IPFIX</option>
+                    <OPtion>NETFLOW</OPtion>
+                    <OPtion>CSV</OPtion>
+                    <OPtion>RADIUS</OPtion>
+                    <OPtion>CUSTOM</OPtion>
+                </select>
+              </div>
+            <!-- Middle Column -->
+            <div class="col-xl-4 col-md-6 col-12" *ngIf="isDeviceType">
+                <label class="form-label ">Device Type</label>
+                <select class="form-select" formControlName="deviceType">
+                    <option value="" hidden>Select</option>
+                    <option value="CGNAT">CGNAT</option>
+                    <option value="PGW">PGW</option>
+                    <option value="WAP Gateway">WAP Gateway</option>
+                    <option value="RADIUS">RADIUS</option>
+                    <option value="BRAS">BRAS</option>
+                    <option value="Others">Others</option>
+                </select>
+
+
+            </div>
+      <div class="col-xl-4 col-md-6 col-12" *ngIf="isFileBasestreaming">
+        <label class="form-label    d-block">
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" value="file" formControlName="feedType"
+                            id="fileBase" />
+                        <label class="form-check-label" for="fileBase">File Base</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" value="streaming" formControlName="feedType"
+                            id="streaming" />
+                        <label class="form-check-label" for="streaming">Streaming</label>
+                    </div>
+                </label>
+
+
+                <input *ngIf="feedType === 'file'" type="text" class="form-control mt-2" placeholder="Frequency in min"
+                    formControlName="frequencyinMin" />
+
+                <input *ngIf="feedType === 'streaming'" type="text" class="form-control mt-2"
+                    placeholder="Streaming IP:Port" formControlName="streamingIpPort" />
+      </div>
+            <!-- Right Column -->
+            <div class="col-xl-4 col-md-6 col-12" *ngIf="isDeviceLocationIp">
+                <label class="form-label  mt-3">Device Location/IP</label>
+                <input type="text" class="form-control" formControlName="deviceLocation" />
+            </div>
+            <div class="col-xl-4 col-md-6 col-12" *ngIf="isDevicestatus">
+                  <label class="form-label mt-3  ">Device Status</label>
+                <select class="form-select" formControlName="deviceStatus">
+                    <option value="" hidden>Select</option>
+                    <option value="Active">Active</option>
+                    <option value="Disabled">Disabled</option>
+                    <option value="Provisioned">Provisioned</option>
+                </select>
+            </div>
+            <!--business-dashboard.component-->
+            <div class="col-xl-4 col-md-6 col-12" *ngIf="isStartDatebusiness">
+                <div>
+                    <label class=" form-label">Start Date</label>
+                    <input type="date" class="form-control" formControlName="startDate">
+                </div>
+            </div>
+            <div class="col-xl-4 col-md-6 col-12" *ngIf="isEndDatebusiness">
+                <div>
+                    <label class="form-label">End Date</label>
+                    <input type="date" class="form-control" formControlName="endDate">
+                </div>
+            </div>
+
+<div class="col-xl-3 col-md-6 col-12">
+      <div class="btn-wrapper">
+
+     <button
+          type="button"
+          class=" commonButton"
+          matTooltip="Search"
+          matTooltipPosition="below"
+          (click)="onFilters()"
+        >
+          Search
+        </button>
+
+     <button
+          type="button"
+          class="reset-btn"
+          matTooltip="Reset"
+            matTooltipPosition="below"
+          (click)="onResetClick()"
+        >
+          Reset
+        </button>
+  </div>
+     </div>
+
+
+        </div>
+        <!-- Action Buttons -->
+        <!-- <div class="mb-3" style="margin-top: 1.5rem;">
+            <div class="row">
+                <div class="col-6"> <button (click)="onResetClick() " class="btn  saveBtn reset-btn"
+                        style="width: 100%;"><i class="bi bi-arrow-clockwise"></i> Reset</button> </div>
+                <div class="col-6"> <button type="submit" class="btn   commonButton" (click)="onFilters() "
+                        style="width: 100%;"><i class="bi bi-search" data-enter-button></i>Search</button> </div>
+            </div>
+        </div> -->
+    </form>
+</div>

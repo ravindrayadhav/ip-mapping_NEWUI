@@ -1,0 +1,92 @@
+<nav class="sidebar" [class.collapsed]="isCollapsed">
+  <div class="sidebar-header">
+    <div class="logo-container">
+      <img
+        src="/assets/images/LOGO.svg"
+        alt="Logo"
+        class="logo"
+      />
+      <!-- <h1 class="brand-title" *ngIf="!isCollapsed" style="margin: 0px;">ROAMER SMS</h1> -->
+    </div>
+    <button class="collapse-btn" (click)="toggleSidebar()">
+      <i
+        class="fa-solid"
+        [ngClass]="isCollapsed ? 'fa-chevron-right' : 'fa-chevron-left'"
+        style="margin-right: -8px; margin-left: -8px; font-size: 12px"
+      ></i>
+    </button>
+  </div>
+<div class="menu-container">
+    <ul class="menu">
+      <li
+        *ngFor="let item of menuItems"
+        class="menu-item"
+        [class.open]="item.open"
+        [class.active]="item.isActive"
+      >
+        <a (click)="toggleSubmenu(item)">
+          <div class="menu-main">
+            <img
+              [src]="item.icon"
+              alt="icon"
+              class="menu-icon"
+              *ngIf="item.icon?.includes('assets')"
+            />
+            <i
+              class="menu-icon"
+              [class]="item.icon"
+              *ngIf="!item.icon?.includes('assets')"
+            ></i>
+
+            <span class="menu-text" *ngIf="!isCollapsed">{{ item.label }}</span>
+          </div>
+
+          <i
+            *ngIf="item.children?.length && !isCollapsed"
+            style="font-size: 12px"
+            class="fa-solid fa-chevron-right arrow"
+            [ngStyle]="{
+              transform: item.open ? 'rotate(90deg)' : 'rotate(0deg)'
+            }"
+          ></i>
+        </a>
+
+        <ul class="submenu" *ngIf="item.children?.length && item.open">
+          <li
+            *ngFor="let child of item.children"
+            [class.child-active]="child.label === selectedChild"
+          >
+            <a
+              [routerLink]="child.link"
+              (click)="onChildMenuClick(child.label, child.link!)"
+              >{{ child.label }}</a
+            >
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+  <!-- <div class="menu-container">
+   
+    <ul class="menu">
+      <li
+      
+        class="menu-item navlink"
+        [class.open]="item.open"
+        [class.active]="item.isActive"
+      >
+        <a (click)="toggleSubmenu(item)">
+          <div class="menu-main">
+           <img src="/assets/images/menu-icons.png" alt="Dashboard Icon">  
+
+            <span class="menu-text" >IP Mapping</span>
+          </div>
+
+        
+        </a>
+
+      
+      </li>
+    </ul>
+  </div> -->
+</nav>

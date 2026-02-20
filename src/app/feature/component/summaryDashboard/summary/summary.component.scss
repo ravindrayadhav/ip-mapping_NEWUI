@@ -1,0 +1,125 @@
+.dashboard-container {
+  width: 100%;
+  padding: 20px;
+  background: #f6f7fb;
+  font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg,#3949ab,#1a237e);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+.refresh-btn {
+  background: white;
+  color: #1a237e;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* STAT GRID */
+.stats-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  background: white;
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  position: relative;
+  transition: transform .2s;
+}
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+.value {
+  font-size: 32px;
+  margin: 5px 0;
+  font-weight: bold;
+}
+.trend {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 3px 8px;
+  font-size: 13px;
+  border-radius: 8px;
+  color: white;
+}
+.trend.up {
+  background: #2ecc71;
+}
+.trend.down {
+  background: #e74c3c;
+}
+.trend.flat {
+  background: #f39c12;
+}
+
+/* CHART */
+.chart-section {
+  background: white;
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  margin-bottom: 25px;
+}
+.chart-container {
+  width: 100%;
+  height: 300px;
+}
+
+/* 2 COLUMN SECTION */
+.two-col {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.activity-card,
+.shortcuts-card {
+  flex: 1 1 350px;
+  background: white;
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+/* ACTION BUTTON */
+.action-btn {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  background: #1a237e;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+}
+.action-btn:hover {
+  background: #3949ab;
+}
+
+/* RESPONSIVE FIX */
+@media (max-width: 768px) {
+  .refresh-btn {
+    margin-top: 10px;
+    width: 100%;
+  }
+}

@@ -1,0 +1,29 @@
+<div class="page-body-content">
+  <div class="filter-card">
+    <app-dynamic-filter
+      [isIMEIMSISDNRequired]="true"
+      [isPrivateIPAddressPort]="true"
+      [isRATType]="true"
+      [isStartDateTimetracer]="true"
+      [isEndDateTimetracer]="true"
+      [isOriginatingType]="true"
+      [isDestinationIPPortandURL]="true"
+      [isTranslatedIPAddressPort]="true"
+      [isDeviceLocationIp]="false"
+      [isDeviceName]="false"
+      [isFeedformat]="false"
+      [isEndDatebusiness]="false"
+      [isStartDatebusiness]="false"
+      [isDeviceType]="false"
+      [isFileBasestreaming]="false"
+      [isDevicestatus]="false"
+      (searchEvent)="onSearch($event)"
+      (resetFilters)="onReset()"
+    >
+    </app-dynamic-filter>
+  </div>
+
+  <div class="filter-card">
+    <app-tracer-table [requestBody]="requestBody"></app-tracer-table>
+  </div>
+</div>

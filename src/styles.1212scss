@@ -1,0 +1,568 @@
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
+
+body {
+  display: block;
+  margin: 0px !important;
+}
+/* Toster Css (Global) */
+#toast-container > div {
+  background: #1f1f1f !important;
+  color: #f1f1f1 !important;
+  border-radius: 10px !important;
+  padding: 16px !important;
+  animation: slideInRight 0.35s ease-out forwards;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+  z-index: 20 !important;
+}
+@keyframes slideInRight {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+#toast-container .toast-progress {
+  height: 3px !important;
+}
+#toast-container .toast-success {
+  background: #0c8a05 !important;
+  color: #ffffff !important;
+}
+#toast-container .toast-success .toast-progress {
+  background-color: #6dff72 !important;
+}
+#toast-container .toast-error {
+  background: #c40707 !important;
+  color: white !important;
+}
+#toast-container .toast-error .toast-progress {
+  background-color: #ff6363 !important;
+}
+
+// .buttons-close:hover{
+//   background-color: #1c37a1 !important;
+//   color: #fff !important;
+// }
+
+.mat-mdc-dialog-surface {
+  overflow: unset !important;
+}
+
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+@import "@angular/material/prebuilt-themes/indigo-pink.css";
+body {
+  display: block;
+  margin: 0px !important;
+}
+
+/* * */
+/* * */
+* {
+  box-sizing: border-box;
+  font-family: "Roboto", sans-serif;
+  margin: 0px;
+  padding: 0px;
+  list-style-type: none;
+}
+
+/* Sidebar Global Style */
+.sidebar {
+  font-size: 16px;
+  font-weight: 500;
+  font-style: normal;
+  background: #000066;
+  color: #ffffff;
+}
+
+/* Global Button Color */
+.filterActionButton {
+  background-color: #000066;
+  color: white;
+  width: 100%;
+  padding: 7px;
+  border-radius: 5px;
+  border: none;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.addModalActionButton {
+  background-color: #000066;
+  color: white;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+  width: 100%;
+  padding: 7px;
+  border-radius: 5px;
+  border: none;
+}
+.editModalActionButton {
+  background-color: #d3e5ff !important;
+  color: #1c37a1 !important;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease !important; // new
+  border-top-right-radius: 18px !important;
+  border-bottom-left-radius: 18px !important;
+  border-top-left-radius: 18px !important;
+  border-bottom-right-radius: 18px !important;
+  padding: 10px !important; // new
+  border: 1px solid rgba(28, 55, 161, 0.4) !important;
+}
+.deleteModalActionButton {
+  background-color: #ffebec;
+  color: #e63946;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+  border-top-right-radius: 18px;
+  border-bottom-left-radius: 18px;
+  border-top-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+  padding: 10px;
+  border: 1px solid rgba(230, 57, 70, 0.4);
+}
+// Use This in reset and update and save button
+.saveModalActionButton {
+  background-color: #000066 !important;
+  color: white !important;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease !important;
+  padding: 0.6rem 1.4rem !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: 0.3s !important;
+  width: 100% !important;
+  border: none;
+}
+// end
+
+.resetButton {
+  color: #000066 !important;
+  border: 1px solid #000066 !important;
+  background-color: #fff !important;
+  width: 100% !important;
+  padding: 6px !important;
+  border-radius: 5px !important;
+  border: none !important;
+}
+
+// Use in close button only
+.closeModalButton {
+  color: #000066 !important;
+  border: 1px solid #000066 !important;
+  padding: 0.6rem 1.4rem !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: 0.3s !important;
+  background-color: transparent !important;
+  width: 100% !important;
+}
+
+// This is only for Imsi reset button
+.resetImsiScreenButton {
+  color: #000066 !important;
+  border: 1px solid #000066 !important;
+  padding: 0.4rem 1.4rem !important;
+  border-radius: 5px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: 0.3s !important;
+  background-color: transparent !important;
+  width: 100% !important;
+}
+// end
+/* Gobal Filter Header Text Style */
+// use this inside form lable
+.filterHeader {
+  color: #000066;
+  font-size: 18px;
+  font-weight: 400;
+}
+/* Layout Background */
+.layout {
+  background-color: white;
+}
+
+/* Toster Css (Global) */
+#toast-container > div {
+  color: #f1f1f1 !important;
+  border-radius: 10px !important;
+  padding: 16px !important;
+  animation: slideInRight 0.35s ease-out forwards;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+}
+@keyframes slideInRight {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+#toast-container .toast-progress {
+  height: 3px !important;
+}
+#toast-container .toast-success {
+  background: #0c8a05 !important;
+  color: #ffffff !important;
+}
+#toast-container .toast-success .toast-progress {
+  background-color: #6dff72 !important;
+}
+#toast-container .toast-error {
+  background: #c40707 !important;
+  color: white !important;
+}
+#toast-container .toast-error .toast-progress {
+  background-color: #c40707 !important;
+}
+.cdk-overlay-container {
+  position: fixed;
+  z-index: 5000 !important;
+}
+
+/* Golabl Table Header */
+.professional-table {
+  font-size: 13px;
+}
+.table-wrapper {
+  border-radius: 10px;
+  overflow: hidden;
+}
+.professional-table thead th {
+  background-color: #000066;
+  color: #ffffff;
+  font-weight: 600;
+  text-align: left;
+}
+.professional-table th {
+  color: #ffffff;
+  font-weight: 500;
+  border-bottom: none;
+  padding: 12px;
+  border-bottom: 2px solid #dee2e6;
+  text-align: center;
+}
+.professional-table td {
+  text-align: left;
+  vertical-align: middle;
+  padding: 12px;
+  color: #4b5563;
+}
+.professional-table tbody tr:hover {
+  background-color: #f9fafb;
+}
+.professional-table.table-bordered > :not(caption) > * > * {
+  border-color: #e5e7eb;
+}
+
+/* Gobal Moadl Header Style and Input  */
+.title {
+  font-size: 24px;
+  font-weight: 500;
+  color: white;
+  background: #000066;
+  padding: 1rem 1.5rem;
+  margin: 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  text-align: center;
+}
+.extra-dark-backdrop {
+  background: rgba(15, 23, 42, 0.55);
+}
+.customInput {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ababab;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+.customInput::placeholder {
+  color: #ababab; /* light gray */
+  font-size: 14px;
+  font-weight: 400;
+}
+/* Placeholder text style */
+.multiselect-dropdown .dropdown-btn span {
+  color: #3a3a3a;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* When value is selected, make text darker */
+.multiselect-dropdown .dropdown-btn .selected-item {
+  color: #212529;
+}
+
+/* Modal delete and cancel style  */
+.delete-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+}
+
+.delete-dialog {
+  background: #ffffff;
+  width: 420px;
+  max-width: 92%;
+  border-radius: 12px;
+  padding: 24px 28px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+}
+
+.delete-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-left: 4px solid #dc2626;
+  padding-left: 12px;
+  margin-bottom: 14px;
+}
+
+.delete-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.warning-dot {
+  width: 10px;
+  height: 10px;
+  background: #dc2626;
+  border-radius: 50%;
+}
+
+.delete-message {
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.5;
+  margin-bottom: 22px;
+}
+
+.delete-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.delete-actions button {
+  min-width: 100px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #d1d5db;
+  color: #374151;
+}
+
+.btn-outline:hover {
+  background: #f9fafb;
+}
+
+.btn-danger-solid {
+  background: #dc2626;
+  border: none;
+  color: #ffffff;
+}
+
+.btn-danger-solid:hover {
+  background: #b91c1c;
+}
+
+/* * */
+.astrick {
+  color: red;
+}
+/* Top Header Text */
+.top-header-text {
+  font-size: 20px;
+  font-weight: 500;
+  color: #ffffff;
+}
+@media (max-width: 768px) {
+  .top-header-text {
+    font-size: 16px;
+  }
+}
+.action-btn-group button {
+  min-height: 36px; /* SAME HEIGHT */
+  padding: 6px 12px; /* NORMALIZED */
+  white-space: nowrap;
+  width: 50%;
+  text-align: center;
+}
+
+.action-btn-group i {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.add-user-container {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow: hidden;
+}
+.form {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.form::-webkit-scrollbar {
+  width: 8px;
+}
+.form::-webkit-scrollbar-thumb {
+  background-color: rgba(57, 73, 171, 0.4);
+  border-radius: 4px;
+}
+.form::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(57, 73, 171, 0.6);
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.btn {
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+@media (max-width: 768px) {
+  .form-row {
+    flex-direction: column;
+  }
+
+  .form-group {
+    flex: 1 1 100%;
+  }
+
+  .title {
+    font-size: 1.3rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}
+.input-group-text {
+  background-color: #fff;
+  border-left: none;
+  display: flex;
+  align-items: center;
+}
+.input-group .form-control:focus + .input-group-text {
+  border-color: #3f51b5;
+  box-shadow: 0 0 4px rgba(63, 81, 181, 0.3);
+}
+.table-card {
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.table-card-dynamic {
+  background-color: white !important;
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+.no-checkbox-dd .multiselect-item-checkbox input {
+  opacity: 0 !important;
+  position: absolute !important;
+  pointer-events: none !important;
+}
+
+.no-checkbox-dd .multiselect-item-checkbox div::before {
+  display: none !important;
+}
+
+.no-checkbox-dd .multiselect-item.selected::before {
+  display: none !important;
+}
+
+.no-checkbox-dd .multiselect-item::before {
+  display: none !important;
+}
+
+.no-checkbox-dd
+  .multiselect-item-checkbox
+  input[type="checkbox"]:checked
+  + div:after {
+  display: none !important;
+}
+.no-checkbox-dd .multiselect-item-checkbox div {
+  padding-left: 0 !important;
+}
+
+/* Adjust the item itself to remove extra space */
+.no-checkbox-dd .multiselect-item {
+  padding-left: 10px !important; /* or whatever matches your design */
+}
+.no-checkbox-dd .dropdown-btn .selected-item a {
+  display: none !important;
+}
+.no-checkbox-dd .dropdown-btn .selected-item {
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.multiselect-item-checkbox input[type="checkbox"]:checked + div:before {
+  background: #000066 !important;
+}
+.multiselect-item-checkbox input[type="checkbox"] + div:before {
+  border: 2px solid #000066 !important;
+}
+
+.multiselect-dropdown .dropdown-btn .selected-item-container .selected-item {
+  border: 1px solid #ededff !important;
+  background: #ededff !important;
+  padding: 0 5px !important;
+}
+
+.multiselect-dropdown
+  .dropdown-btn
+  .selected-item-container
+  .selected-item
+  span {
+  color: #3a3a3a !important;
+}
+
+.pointer {
+  cursor: pointer !important;
+}

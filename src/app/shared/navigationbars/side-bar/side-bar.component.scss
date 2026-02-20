@@ -1,0 +1,271 @@
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 230px;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease;
+  height: 100vh;
+  z-index: 1000;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.15);
+  border-top-right-radius: 10px;
+}
+.sidebar.collapsed {
+  width: 70px;
+}
+.sidebar.collapsed .logo {
+  width: 55px;
+  height: auto;
+}
+.sidebar.collapsed .logo-text,
+.sidebar.collapsed .menu-text,
+.sidebar.collapsed .submenu {
+  display: none;
+}
+.sidebar.collapsed .menu-icon {
+  margin-right: 0;
+}
+.sidebar.collapsed .menu-item a {
+  justify-content: space-evenly;
+}
+
+.sidebar .collapse-btn {
+  position: absolute;
+  right: -8px;
+  top: 16%;
+  transform: translateY(-50%);
+  border: none;
+  color: #000066;
+  cursor: pointer;
+  font-size: 18px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s, transform 0.3s;
+  z-index: 2001;
+  background-color: white !important;
+}
+
+.collapse-btn {
+  background-color: white !important;
+}
+.navlink {
+    background: #fff !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 1px 12px;
+    border-radius: 10px;
+    color: #163055;
+    margin: 4px 0;
+    font-weight: 600;
+    transition: background 0.2s ease;
+    position: relative;
+}
+.sidebar-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px;
+  border-bottom: 2px solid #fff;
+}
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo {
+  width: 60px;
+  height: auto;
+}
+
+.menu-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 0;
+}
+.menu-container::-webkit-scrollbar {
+  width: 6px;
+}
+.menu-container::-webkit-scrollbar-thumb {
+  background: #000066;
+  border-radius: 4px;
+}
+
+.menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* .menu-item {
+  transition: all 0.3s ease;
+} */
+.menu-item > a,
+.submenu li a {
+  cursor: pointer;
+}
+
+.menu-item > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  color: #000066;
+  padding: 12px 11px;
+  /* transition: background 0.2s ease; */
+}
+
+.menu-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.submenu {
+  background: #1c37a10d;
+  border-radius: 0 6px 6px 0;
+  transition: all 0.3s ease;
+  padding: 0px 0px 0px 7px;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+.submenu li a {
+  display: block;
+  padding: 12px 5px;
+  font-size: 14px;
+  color: #A8A5A5;
+  /* transition: background 0.2s ease, color 0.2s ease; */
+  text-decoration: none;
+  background-color: #ffffff;
+}
+/* ACTIVE CHILD */
+.submenu li.child-active a {
+  background: #000066 !important;
+  color: #fff !important;
+  border-left: 4px solid #ffffff;
+}
+
+.menu-item.open > a {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    z-index: 1000;
+    transform: translateX(0);
+    transition: all 0.3s ease;
+  }
+  .sidebar.collapsed {
+    width: 70px;
+  }
+}
+
+.sidebar.collapsed .menu-item.open > a {
+  background: transparent !important;
+}
+
+@media (max-width: 576px) {
+  .sidebar {
+    display: none !important;
+  }
+}
+
+.brand-title {
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: #000066;
+  margin: 0px;
+}
+
+.menu-item.active > a .menu-icon,
+.menu-item.active > a .menu-text {
+  color: #000066 !important;
+}
+
+.menu-item.active > a {
+  background: #ffffff!important;
+  color: #000066 !important;
+}
+
+/* CHILD ACTIVE STYLING */
+.submenu li.child-active a {
+  background: #ffffff !important;
+  color: #000066 !important;
+  border-left: 3px solid #fff;
+}
+
+/* Arrow alignment */
+.menu-main i {
+  font-size: 14px;
+  display: inline-block;
+  width: 20px;
+  text-align: center;
+}
+
+.arrow {
+  font-size: 14px;
+  min-width: 18px;
+  display: inline-block;
+  transition: transform 0.25s ease;
+  margin-top: 10px;
+}
+
+/* ⭐⭐ FINAL FIX — Disable hover on all active items ⭐⭐ */
+
+/* Prevent hover override on active project & module */
+.menu-item.active > a:hover,
+.submenu .menu-item.active > a:hover {
+  background: #ffffff !important;
+  color: #000066 !important;
+  cursor: default;
+}
+
+/* Prevent hover override on active child item */
+.submenu li.child-active a:hover {
+  /* background: #ffffff !important; */
+  color: #000066 !important;
+  cursor: default;
+}
+
+/* Apply hover only on non-active menus (all levels) */
+.submenu .menu-item:not(.active) > a:hover,
+.submenu li:not(.child-active) a:hover {
+  /* background: #ffffff !important; */
+  color: #000066 !important;
+}
+.menu-item:not(.active) > a:hover{
+  background: #ffffff !important;
+  color: #000066 !important;
+}
+.submenu .menu-item.active > a {
+  background: #ffffff !important;
+  color: #000066 !important;
+}
+.menu-item > a,
+.menu-item.active > a,
+.submenu li a,
+.submenu li.child-active a {
+  cursor: pointer !important;
+  padding: 7px;
+}
+.sidebar {
+  font-size: 16px;
+  font-weight: 500;
+  font-style: normal;
+  background: #000066;
+  color: #ffffff;
+}

@@ -1,0 +1,88 @@
+<div class="text-center dialog-heading" style="margin-top: 0rem; padding: 1rem;">
+
+  <h3><strong>Update Device Data</strong></h3>
+  <div class="text-left dialog-heading" style="float: right; margin-top: -2rem;">
+    <button type="button" class="btn-close" aria-label="Close"  (click)="goBack()"></button>
+  </div>
+</div>
+<hr style="margin-right: 1rem; margin-left: 1rem;">
+<form style="padding: 3rem;" [formGroup]="updatedevicemanagementFormGroup">
+    <div class="row">
+      <!-- Left Column -->
+      <div class="col-md-4">
+        <label class="form-label  fw-semibold">Device Name</label>
+        <input type="text" class="form-control" placeholder="Enter Device Name" formControlName="deviceName"  />
+
+        <label class="form-label mt-3  fw-semibold">Feed Format</label>
+       <select class="form-select" formControlName="feedFormat">
+           <option value="" hidden>Select</option>
+          <option>SYLOG</option>
+          <option>IPFIX</option>
+          <OPtion>NETFLOW</OPtion>
+           <OPtion>CSV</OPtion>
+            <OPtion>RADIUS</OPtion>
+             <OPtion>CUSTOM</OPtion>
+        </select>
+      </div>
+
+      <!-- Middle Column -->
+      <div class="col-md-4 mb-3">
+        <label class="form-label  fw-semibold">Device Type</label>
+        <select class="form-select" formControlName="deviceType">
+           <option value="" hidden>Select</option>
+          <option value="CGNAT">CGNAT</option>
+          <option value="PGW">PGW</option>
+          <option value="WAP Gateway">WAP Gateway</option>
+          <option value="RADIUS">RADIUS</option>
+          <option value="BRAS">BRAS</option>
+          <option value="Others">Others</option>
+        </select>
+
+        <label class="form-label mt-3  fw-semibold d-block">
+            <div class="form-check form-check-inline">
+         <input class="form-check-input" type="radio" value="file" formControlName="feedType" id="fileBase"  />
+          <label class="form-check-label" for="fileBase">File Base</label>
+        </div>
+        <div class="form-check form-check-inline">
+           <input class="form-check-input" type="radio" value="streaming" formControlName="feedType" id="streaming" />
+          <label class="form-check-label" for="streaming">Streaming</label>
+        </div>
+        </label>
+
+
+       <input *ngIf="feedType === 'file'" type="text" class="form-control mt-2" placeholder="Frequency in min" formControlName="frequencyinMin" />
+
+  <input *ngIf="feedType === 'streaming'" type="text" class="form-control mt-2" placeholder="Streaming IP:Port" formControlName="streamingIpPort" />
+      </div>
+
+      <!-- Right Column -->
+      <div class="col-md-4 mb-3">
+        <label class="form-label  fw-semibold">Device Location/IP</label>
+        <input type="text" class="form-control"  formControlName="deviceLocation"/>
+
+
+        <label class="form-label mt-3  fw-semibold">Device Status</label>
+         <select class="form-select" formControlName="deviceStatus">
+           <option value="" hidden>Select</option>
+          <option value="Active">Active</option>
+          <option value="Disabled">Disabled</option>
+          <option value="Provisioned">Provisioned</option>
+        </select>
+
+        <!-- Buttons -->
+         <div class="mb-3" style="margin-top: 1.5rem;">
+        <label class="form-label"></label>
+       <div class="row">
+        <div class="col-6">
+          <button type="reset" class="btn btn-outline-primary closeModalButton "  matTooltip="Reset Device Management form"
+          matTooltipPosition="below"  style="width: 100%; color: #1E00A3;border: 2PX solid #1E00A3;background: #F6EAFF;">Reset</button>
+        </div>
+          <div class="col-6">
+          <button type="submit" class="btn btn-primary saveBtn saveModalActionButton"  matTooltip="Update Device Management details"
+          matTooltipPosition="below"  style="width: 100%;" (click)="onUpdate()">Update</button>
+        </div>
+       </div>
+      </div>
+      </div>
+    </div>
+  </form>

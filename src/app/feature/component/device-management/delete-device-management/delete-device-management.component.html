@@ -1,0 +1,39 @@
+<div class="delete-overlay">
+  <div class="delete-dialog">
+    <div class="delete-header">
+      <span class="warning-dot"></span>
+      <h3>Delete</h3>
+    </div>
+
+    <p class="delete-message">
+      This action cannot be undone. Are you sure you want to permanently delete
+      <!-- <span *ngIf="data.display?.value">
+        ({{ data.display.label }}: <strong>{{ data.display.value }}</strong
+        >)
+      </span> -->
+
+      and all related data?
+    </p>
+
+    <div class="delete-actions">
+      <button
+        class="btn-outline"
+        matTooltip="Cancel and close without deleting"
+        matTooltipPosition="below"
+        (click)="onClose()"
+      >
+        Cancel
+      </button>
+
+      <button
+        class="btn-danger-solid"
+        matTooltip="Permanently delete this record"
+        matTooltipPosition="below"
+        (click)="clickYes()"
+      >
+        Delete
+      </button>
+    </div>
+  </div>
+</div>
+

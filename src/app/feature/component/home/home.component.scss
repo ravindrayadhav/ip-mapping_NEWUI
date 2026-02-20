@@ -1,0 +1,115 @@
+.home-container {
+  padding: 24px;
+}
+
+.role-section {
+  margin-bottom: 40px;
+}
+
+.section-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.section-bar {
+  width: 4px;
+  height: 26px;
+  background: #1f3bff;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.section-header {
+  margin: 0;
+
+  h2 {
+    font-weight: 600;
+    font-size: 18px;
+    color: #000066;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  p {
+    color: #6c757d;
+    font-size: 14px;
+  }
+}
+
+.role-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.3s ease;
+}
+
+
+.role-card:hover {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+}
+
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+
+.feature-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  text-align: left;
+  border: 1px solid #000066;;
+
+  &:hover {
+    transform: translateY(-6px) scale(1.03);
+    background: linear-gradient(180deg, #FFFFFF 0%, #E8E8FF 100%) !important;
+    border: 1px solid #000066 !important;
+  }
+
+  .icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    color: #4f46e5;
+  }
+
+  h3 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #212529;
+  }
+
+  p {
+    font-size: 14px;
+    color: #6c757d;
+    line-height: 1.4;
+  }
+}
+
+
+@media (max-width: 1200px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}

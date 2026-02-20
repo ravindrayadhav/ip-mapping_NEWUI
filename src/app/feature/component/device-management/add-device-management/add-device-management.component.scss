@@ -1,0 +1,51 @@
+.closeModalButton {
+    color: #000066 !important;
+    border: 1px solid #000066 !important;
+    padding: 0.6rem 1.4rem !important;
+    border-radius: 8px !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    transition: 0.3s !important;
+    background-color: transparent !important;
+    width: 100% !important;
+}
+.saveModalActionButton {
+    background-color: #000066 !important;
+    color: white !important;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease !important;
+    padding: 0.6rem 1.4rem !important;
+    border-radius: 8px !important;
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    transition: 0.3s !important;
+    width: 100% !important;
+    border: none;
+}
+.text-center.dialog-heading{
+      font-size: 24px;
+    font-weight: 500;
+    color: white;
+    background: #000066;
+    padding: 1rem 1.5rem;
+    margin: 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    text-align: center;
+}
+@media (max-width: 576px) {
+  .cdk-global-overlay-wrapper {
+    align-items: flex-start !important; /* stop vertical centering */
+  }
+
+  .cdk-overlay-pane.mat-mdc-dialog-panel {
+    margin-top: 4rem !important;
+  }
+  .cdk-overlay-pane{
+    margin-top: 54px!important;
+  }
+  .text-center.dialog-heading{
+    margin-top: 54px!important;
+  }
+}
+

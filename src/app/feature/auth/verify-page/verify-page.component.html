@@ -1,0 +1,30 @@
+<div class="card" >
+    <div class="row align-items-center text-center">
+        <div class="card-body">
+            <h2>Verify You’re Human</h2>
+  <p>We have send the OTP on XXXXXX8888</p>
+
+  <div class="captcha-box">
+    <input type="text" [value]="captchaText" readonly />
+    <button class="refresh-btn" (click)="generateCaptcha()">
+      <i class="bi bi-arrow-clockwise"></i>
+    </button>
+  </div>
+
+  <label>Enter the CAPTCHA Code</label>
+  <input
+    type="text"
+    placeholder="Enter your captcha"
+    [(ngModel)]="enteredCaptcha"
+    class="captcha-input"
+  />
+
+  <!-- <button class="btn-verify" (click)="verifyCaptcha()">Verify</button> -->
+   <button type="button btn-verify" (click)="verifyCaptcha()">Verify</button>
+
+  <footer>
+    Powered by Telcovas Solutions and Services
+  </footer>
+        </div>
+    </div>
+</div>

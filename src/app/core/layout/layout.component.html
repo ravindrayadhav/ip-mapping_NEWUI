@@ -1,0 +1,21 @@
+<div style="display: flex; height: 100vh; background-color: rgb(250, 250, 250);">
+  
+  <app-side-bar
+    [class.collapsed]="isCollapsed"
+    (toggle)="onSidebarToggle($event)">
+  </app-side-bar>
+
+  <div
+    class="main-content"
+    [style.margin-left]="isMobileView ? '0' : (isCollapsed ? '80px' : '240px')"
+    style="transition: margin-left 0.3s ease; width: 100%;">
+
+    <app-top-bar class="topbar"></app-top-bar>
+
+    <div class="page-body" #pageBody>
+      <router-outlet></router-outlet>
+    </div>
+
+  </div>
+
+</div>

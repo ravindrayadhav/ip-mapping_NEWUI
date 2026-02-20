@@ -1,0 +1,66 @@
+<div class="bg-color">
+  <div class="login-container">
+    <mat-card class="login-card">
+      <div class="logo-section text-center">
+        <img
+          src=""
+          alt="Add Logo"
+          class="logo"
+        />
+        <h1 class="brand-title">IP Mapping</h1>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="fill" class="full-width custom-form-field">
+          <mat-label>User Name</mat-label>
+          <input matInput formControlName="username" type="text" required />
+          <mat-error
+            *ngIf="
+              loginForm.get('userName')?.hasError('required') &&
+              loginForm.get('userName')?.touched
+            "
+          >
+            User Name is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="full-width custom-form-field">
+          <mat-label>Password</mat-label>
+          <input
+            matInput
+            [type]="hide ? 'password' : 'text'"
+            formControlName="password"
+            maxlength="15"
+            required
+          />
+          <button
+            mat-icon-button
+            matSuffix
+            (click)="hide = !hide"
+            type="button"
+          >
+            <mat-icon>{{ hide ? "visibility_off" : "visibility" }}</mat-icon>
+          </button>
+          <mat-error
+            *ngIf="
+              loginForm.get('password')?.hasError('required') &&
+              loginForm.get('password')?.touched
+            "
+          >
+            Password is required
+          </mat-error>
+        </mat-form-field>
+
+        <button
+          mat-raised-button
+          style="background-color: #1c37a1; color: white"
+          class="full-width login-button"
+          type="submit"
+          id="login"
+        >
+          Login
+        </button>
+      </form>
+    </mat-card>
+  </div>
+</div>

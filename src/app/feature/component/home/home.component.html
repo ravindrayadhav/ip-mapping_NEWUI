@@ -1,0 +1,40 @@
+<div class="home-container">
+
+  <section class="role-section" *ngFor="let role of roles">
+    <div class="role-card">
+
+      <div class="section-title-row">
+        <div class="section-bar"></div>
+
+        <div class="section-header">
+          <h2>{{ role.title }}</h2>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div
+          class="feature-card"
+          *ngFor="let card of getCards(role)"
+          (click)="navigate(card)"
+          role="button"
+          tabindex="0"
+        >
+          <div class="icon">
+            <img
+              *ngIf="card.image"
+              [src]="card.image"
+              alt="icon"
+              class="card-icon-img"
+            />
+            <i *ngIf="!card.image" class="feather icon-box"></i>
+          </div>
+
+          <h3>{{ card.title }}</h3>
+          <p>{{ card.description }}</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>

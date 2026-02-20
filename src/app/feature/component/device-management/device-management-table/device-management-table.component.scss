@@ -1,0 +1,179 @@
+/* =========================
+   Buttons / Dropdowns
+========================= */
+
+button.btn.btn-outline-primary.dropdown-toggle {
+  background: #f3f3ff !important;
+  color: #000066 !important;
+  border-color: #000066 !important;
+
+}
+
+button.btn.btn-outline-primary.btn-print:hover {
+  background: #f3f3ff !important;
+  color: #000066 !important;
+  border-color: #000066 !important;
+  
+}
+
+/* =========================
+   Table Header
+========================= */
+
+.table thead th {
+  background: linear-gradient(to bottom, #0b1c7a, #08145a);
+  color: #ffffff;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 6px;
+  cursor: pointer;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  vertical-align: middle;
+}
+
+/* sort arrows (optional highlight) */
+.sort-arrows {
+  display: inline-flex;
+  flex-direction: column;
+  margin-left: 6px;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.sort-arrows .arrow {
+  opacity: 0.35;
+}
+
+.sort-arrows .arrow.active {
+  opacity: 1;
+}
+
+/* =========================
+   Pagination (✅ Example Style)
+   IMPORTANT: We are NOT using Bootstrap .pagination at all
+========================= */
+
+.page-info {
+  font-size: 13px;
+  color: #4d5874;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.page-size-select {
+  margin-left: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  outline: none;
+}
+
+/* wrapper for buttons */
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* arrows: «« « » »» */
+.nav-btn {
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  padding: 6px 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* page numbers + dots */
+.page-btn {
+  height: 36px;
+  min-width: 40px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  display: grid;
+  place-items: center;
+  transition: 0.15s ease;
+}
+
+.page-btn:hover {
+  background: #f3f3ff;
+}
+
+/* active page (purple like screenshot) */
+.page-btn.active {
+  background: #cfcfff;
+  border-color: #cfcfff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* dots button */
+.page-btn.dots {
+  font-weight: 800;
+}
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 768px) {
+  .pagination-controls {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .page-info {
+    font-size: 12px;
+  }
+}
+.editModalActionButton {
+  background-color: #d3e5ff;
+  color: #1c37a1;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+  border-top-right-radius: 18px;
+  border-bottom-left-radius: 18px;
+  border-top-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+  padding: 10px;
+  border: 1px solid rgba(28, 55, 161, 0.4);
+}
+.deleteModalActionButton {
+  background-color: #ffebec;
+  color: #e63946;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+  border-top-right-radius: 18px;
+  border-bottom-left-radius: 18px;
+  border-top-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+  padding: 10px;
+  border: 1px solid rgba(230, 57, 70, 0.4);
+}
+.btn-outline-primary:hover{
+      background: #f3f3ff !important;
+    color: #000066 !important;
+    border-color: #000066 !important;
+
+}
+@media screen and (max-width: 576px) and (min-width: 0px) {
+.dropdown{
+  width: 100%!important;
+}
+ }

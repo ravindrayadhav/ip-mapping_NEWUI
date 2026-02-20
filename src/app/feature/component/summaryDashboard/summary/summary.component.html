@@ -1,0 +1,72 @@
+<div class="dashboard-container">
+  <!-- HEADER -->
+  <header class="dashboard-header">
+    <div>
+      <h2>📊 Remote Dashboard</h2>
+      <p>Running inside host using Module Federation</p>
+    </div>
+    <button class="refresh-btn">🔄 Refresh</button>
+    <select>
+      @for (name of reportNames; track name) {
+        <option>{{ name }}</option>
+      }
+    </select>
+  </header>
+
+  <!-- STAT CARDS -->
+  <section class="stats-grid">
+    <div class="stat-card">
+      <h3>Total Users</h3>
+      <p class="value">450</p>
+      <span class="trend up">+12%</span>
+    </div>
+
+    <div class="stat-card">
+      <h3>Projects</h3>
+      <p class="value">32</p>
+      <span class="trend down">-7%</span>
+    </div>
+
+    <div class="stat-card">
+      <h3>Monthly Revenue</h3>
+      <p class="value">$84K</p>
+      <span class="trend up">+18%</span>
+    </div>
+
+    <div class="stat-card">
+      <h3>Tickets Pending</h3>
+      <p class="value">12</p>
+      <span class="trend flat">0%</span>
+    </div>
+  </section>
+
+  <!-- CHART SECTION -->
+  <section class="chart-section">
+    <h3>📈 Analytics Chart</h3>
+    <div class="chart-container">
+      <canvas id="analyticsChart"></canvas>
+    </div>
+  </section>
+
+  <!-- ACTIVITY + ACTION -->
+  <section class="two-col">
+    <!-- LEFT ACTIVITY -->
+    <div class="activity-card">
+      <h3>Recent Activity</h3>
+      <ul>
+        <li>✔ User John registered</li>
+        <li>📌 New task assigned</li>
+        <li>⚠ Server warning triggered</li>
+        <li>💬 Ticket resolved</li>
+      </ul>
+    </div>
+
+    <!-- RIGHT QUICK ACTION -->
+    <div class="shortcuts-card">
+      <h3>Quick Actions</h3>
+      <button class="action-btn">➕ Add Project</button>
+      <button class="action-btn">👥 View Users</button>
+      <button class="action-btn">📬 Raise Ticket</button>
+    </div>
+  </section>
+</div>

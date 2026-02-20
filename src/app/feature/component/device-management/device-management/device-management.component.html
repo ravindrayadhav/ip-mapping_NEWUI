@@ -1,0 +1,43 @@
+<div class="page-body-content">
+   <div class="filter-card ">
+    <div class="row mt-2 align-items-center">
+      <div class="col-auto d-flex align-items-center gap-2"></div>
+      <div class="col"></div>
+      <div class="col-auto">
+        <button
+          class="saveModalActionButton"
+          matTooltip="Click to add"
+          matTooltipPosition="below"
+          (click)="onAdd()"
+        >
+          ADD
+        </button>
+      </div>
+    </div>
+    <app-dynamic-filter
+      [isIMEIMSISDNRequired]="false"
+      [isPrivateIPAddressPort]="false"
+      [isRATType]="false"
+      [isStartDateTimetracer]="false"
+      [isEndDateTimetracer]="false"
+      [isOriginatingType]="false"
+      [isDestinationIPPortandURL]="false"
+      [isTranslatedIPAddressPort]="false"
+      [isDeviceLocationIp]="true"
+      [isDeviceName]="true"
+      [isEndDatebusiness]="false"
+      [isStartDatebusiness]="false"
+      [isDeviceType]="true"
+      [isFileBasestreaming]="true"
+      [isDevicestatus]="true"
+      (searchEvent)="onSearch($event)"
+      (resetFilters)="onReset()"
+    >
+    </app-dynamic-filter>
+  </div>
+ <div class="filter-card">
+  <app-device-management-table #table></app-device-management-table>
+ </div>
+
+
+</div>

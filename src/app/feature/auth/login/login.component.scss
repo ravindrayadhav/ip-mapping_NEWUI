@@ -1,0 +1,114 @@
+/* Background */
+.bg-color {
+  background: linear-gradient(to right, #2c5364, #203a43, #0f2027);
+  /* background: #1c37a1; */
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Layout */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Card */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 2rem;
+  background-color: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+/* Logo & Title */
+.logo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.brand-title {
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: #0b3d91;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 1.25rem;
+}
+
+/* ------------------------------------
+     🔥 FIXED MATERIAL INPUT STYLE 
+--------------------------------------*/
+
+.custom-form-field .mat-mdc-text-field-wrapper,
+.custom-form-field .mat-mdc-text-field-wrapper.mdc-text-field--filled,
+.custom-form-field .mat-mdc-text-field-wrapper.mdc-text-field--no-label {
+  background-color: #e9effc !important;
+  border-radius: 10px !important;
+}
+
+.custom-form-field .mdc-text-field:not(.mdc-text-field--disabled) {
+  background-color: #e9effc !important;
+}
+
+.custom-form-field .mat-mdc-form-field-focus-overlay {
+  background: transparent !important;
+}
+
+/* Autofill Fix */
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #e9effc inset !important;
+  box-shadow: 0 0 0 1000px #e9effc inset !important;
+}
+
+/* Smooth transition */
+.custom-form-field .mat-mdc-text-field-wrapper {
+  transition: background-color 0.25s ease-in-out;
+}
+
+/* Button */
+.login-button {
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .login-card {
+    max-width: 90%;
+    padding: 1.5rem;
+  }
+  .brand-title {
+    font-size: 1.2rem;
+  }
+  .logo {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 1.2rem;
+  }
+  .brand-title {
+    font-size: 1rem;
+  }
+}

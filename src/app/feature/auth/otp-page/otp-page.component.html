@@ -1,0 +1,28 @@
+
+<div class="card" >
+    <div class="row align-items-center text-center">
+        <div class="card-body">
+            <h2>Verify</h2>
+  <p>We have send the OTP on XXXXXX8888</p>
+
+  <label>OTP</label>
+  <div class="otp-inputs">
+    <input maxlength="1" type="text" [(ngModel)]="otp[0]" (input)="autoFocus($event, 1)">
+    <input maxlength="1" type="text" [(ngModel)]="otp[1]" (input)="autoFocus($event, 2)">
+    <input maxlength="1" type="text" [(ngModel)]="otp[2]" (input)="autoFocus($event, 3)">
+    <input maxlength="1" type="text" [(ngModel)]="otp[3]" (input)="autoFocus($event, 4)">
+  </div>
+
+  <p class="resend-text">
+    If you didn’t receive a code!
+    <span class="resend" (click)="resendOtp()">Resend</span>
+  </p>
+
+  <button class="btn-next" (click)="submitOtp()">Next</button>
+
+  <footer>
+    Powered by Telcovas Solutions and Services
+  </footer>
+        </div>
+    </div>
+</div>

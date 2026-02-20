@@ -1,0 +1,291 @@
+ <div class="table-toolbar d-flex justify-content-end align-items-center gap-2 flex-wrap">
+
+  <!-- SEARCH -->
+  <div class="search-box d-flex align-items-center gap-2">
+    <input
+      type="text"
+      placeholder="Search..."
+      (input)="applyFilter($any($event.target).value)"
+      
+    />
+    <button class="btn-search" (click)="applyFilter(searchText)">
+      <i class="bi bi-search" matTooltip="Search"
+            matTooltipPosition="below"></i> Search
+    </button>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="toolbar-actions d-flex align-items-center gap-2">
+
+    <!-- SELECT COLUMNS -->
+    <div class="dropdown" [class.show]="showColumnDropdown">
+  <button
+    class="btn btn-menubutton dropdown-toggle"
+    type="button"
+    matTooltip="Select Column"
+            matTooltipPosition="below"
+    (click)="toggleColumnDropdown()">
+    <i class="bi bi-columns-gap me-1"></i> Select Column(s)
+  </button>
+
+  <ul class="dropdown-menu p-2" [class.show]="showColumnDropdown">
+    <li *ngFor="let col of columns">
+      <label class="dropdown-item">
+        <input
+          type="checkbox"
+          [checked]="visibleColumns[col.key]"
+          (change)="toggleColumn(col.key)" />
+        {{ col.header }}
+      </label>
+    </li>
+  </ul>
+</div>
+
+
+    <!-- DOWNLOAD TYPE -->
+    <div class="dropdown" [class.show]="showDownloadDropdown">
+  <button class="btn btn-menubutton" type="button" (click)="toggleDownloadDropdown()">
+    <i class="bi bi-list me-1"></i> {{ selectedDownloadType || 'Download Type' }}
+  </button>
+  <ul class="dropdown-menu p-2" [class.show]="showDownloadDropdown">
+    <li>
+      <button class="dropdown-item" (click)="onDownloadClick('excel')">Excel</button>
+    </li>
+    <li>
+      <button class="dropdown-item" (click)="onDownloadClick('pdf')">PDF</button>
+    </li>
+    <li>
+      <button class="dropdown-item" (click)="onDownloadClick('json')">JSON</button>
+    </li>
+    <li>
+      <button class="dropdown-item" (click)="onDownloadClick('xml')">XML</button>
+    </li>
+    <li>
+      <button class="dropdown-item" (click)="onDownloadClick('html')">HTML</button>
+    </li>
+  </ul>
+</div>
+
+
+    <!-- EXPORT OPTION -->
+    <div class="btn-menubutton" *ngIf="selectedDownloadType">
+  <button
+    class="btn btn-outline-primary"
+    type="button"
+    matTooltip="Export Option"
+            matTooltipPosition="below"
+    (click)="toggleExportDropdown()">
+    {{ selectedExportOption || 'Export Option' }}
+  </button>
+  <ul class="dropdown-menu p-2" [class.show]="showExportDropdown">
+    <li>
+      <button class="dropdown-item" (click)="onExportChoice('Export'); showExportDropdown=false">
+        <i class="bi bi-download me-1"></i> Export Selection
+      </button>
+    </li>
+    <li>
+      <button class="dropdown-item" (click)="onExportChoice('Export All'); showExportDropdown=false">
+        <i class="bi bi-download me-1"></i> Export All
+      </button>
+    </li>
+  </ul>
+</div>
+
+
+    <!-- FINAL DOWNLOAD -->
+    <button *ngIf="selectedDownloadType && selectedExportOption"
+            class="btn btn-menubutton"
+            (click)="onFinalDownload()">
+      <i class="bi bi-download me-1"></i> Download
+    </button>
+
+    <!-- EMAIL -->
+    <button *ngIf="selectedDownloadType"
+            class="btn btn-menubutton"
+              matTooltip="Email"
+            matTooltipPosition="below"
+            (click)="onEmailClick()">
+      <i class="bi bi-envelope-fill me-1"></i> Email
+    </button>
+
+    <!-- PRINT -->
+    <button class="btn btn-menubutton" (click)="printTable()" matTooltip="Print"
+            matTooltipPosition="below">
+      <i class="bi bi-printer me-1"></i> Print
+    </button>
+
+  </div>
+</div>
+<div class="table-wrapper">
+
+  <!-- TOOLBAR -->
+ 
+
+
+  <!-- TABLE -->
+  <table class="device-table">
+    <thead>
+      <tr>
+        <th>
+          <input type="checkbox" />
+        </th>
+
+        <!-- <ng-container *ngFor="let col of columns">
+          <th *ngIf="visibleColumns[col.key]" (click)="sortBy(col.key)">
+            {{ col.header }}
+            <span class="sort-icon">
+              ▲▼
+            </span>
+          </th>
+        </ng-container> -->
+
+         <th *ngFor="let col of columns" (click)="sortBy(col.key)"
+           style="cursor:pointer; text-align: center; font-size: smaller;">
+
+            {{ col.header }}
+
+           <!-- Always show both arrows -->
+           <span class="sort-arrows" style="font-size: 9px;">
+             <span class="arrow up"
+               [class.active]="sortColumn === col.key && sortDirection === 'asc'">▲</span>
+             <span class="arrow down"
+               [class.active]="sortColumn === col.key && sortDirection === 'desc'">▼</span>
+           </span>
+         </th>
+
+        <th *ngIf="hasActions">Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let row of pagedData">
+        <td>
+          <input type="checkbox" (change)="toggleRow(row)" />
+        </td>
+
+        <ng-container *ngFor="let col of columns">
+          <td *ngIf="visibleColumns[col.key]">
+            {{ row[col.key] ?? '-' }}
+          </td>
+        </ng-container>
+
+        <td *ngIf="hasActions">
+  <span *ngFor="let act of actions"
+        class="action-btn"
+        [ngClass]="act.type"
+        (click)="onAction(act.type, row)">
+    <i [ngClass]="{
+          'bi bi-pencil-square': act.type === 'edit',
+          'bi bi-trash': act.type === 'delete',
+          'bi bi-eye-fill': act.type === 'View'
+        }"></i>
+    <span class="action-label">
+      {{ act.type | titlecase }}
+    </span>
+  </span>
+</td>
+
+      </tr>
+
+      <tr *ngIf="!pagedData.length">
+        <td colspan="100%" class="no-data">
+          No data available
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- FOOTER -->
+ 
+
+
+</div>
+<div class="table-footer modern-pagination">
+
+  <!-- LEFT: INFO + PAGE SIZE -->
+  <div class="page-info">
+    {{ startEntry }}-{{ endEntry }} of {{ filteredData.length }}
+    <span class="ms-2">Row/Page:</span>
+
+    <select
+      class="page-size-select"
+      [value]="pageSize"
+      (change)="changePageSize($any($event.target).value)"
+    >
+      <option value="5">5</option>
+      <option value="10">10</option>
+      <option value="20">20</option>
+    </select>
+  </div>
+
+  <!-- RIGHT: PAGINATION -->
+  <div class="pagination-controls">
+  <!-- First Page -->
+  <button
+    class="nav-btn"
+    [disabled]="currentPage === 1"
+    matTooltip="Go to first page"
+    (click)="changePage(1)">
+    ««
+  </button>
+
+  <!-- Previous Page -->
+  <button
+    class="nav-btn"
+    [disabled]="currentPage === 1"
+    matTooltip="Go to previous page"
+    (click)="changePage(currentPage - 1)">
+    «
+  </button>
+
+  <!-- Page Numbers -->
+ <!-- Previous pages (...) -->
+<button
+  *ngIf="currentPageGroup > 0"
+  class="page-btn"
+  matTooltip="Previous pages"
+  (click)="goToPrevGroup()">
+  ...
+</button>
+
+<!-- Page Numbers -->
+<button
+  *ngFor="let p of visiblePages"
+  class="page-btn"
+  [class.active]="currentPage === p"
+  matTooltip="Go to page {{ p }}"
+  (click)="changePage(p)">
+  {{ p }}
+</button>
+
+<!-- Next pages (...) -->
+<button
+  *ngIf="(currentPageGroup + 1) * pageWindowSize < totalPages"
+  class="page-btn"
+  matTooltip="Next pages"
+  (click)="goToNextGroup()">
+  ...
+</button>
+
+
+  <!-- Next Page -->
+  <button
+    class="nav-btn"
+    [disabled]="currentPage === totalPages"
+    matTooltip="Go to next page"
+    (click)="changePage(currentPage + 1)">
+    »
+  </button>
+
+  <!-- Last Page -->
+  <button
+    class="nav-btn"
+    [disabled]="currentPage === totalPages"
+    matTooltip="Go to last page"
+    (click)="changePage(totalPages)">
+    »»
+  </button>
+</div>
+
+
+</div>

@@ -1,0 +1,143 @@
+<!-- TOP BAR -->
+<section id="content">
+  <nav class="navbar fixed-top">
+    <div>
+      <span class="top-header-text">
+        {{ activeChildLabel || activeModuleLabel }}
+      </span>
+    </div>
+
+    <div class="profile-section">
+      <img class="profile-img" src="assets/images/TopBarImage.jpg" alt="Profile" />
+
+      <p class="text-white font-bold m-0">{{ userName }}</p>
+
+      <i
+        class="bi bi-caret-right-fill arrow-icon"
+        [class.rotate]="showLogout"
+        (click)="toggleLogout()"
+        matTooltip="Logout"
+        matTooltipPosition="below"
+      ></i>
+
+      <div class="logout-dropdown" *ngIf="showLogout">
+        <button class="logout-btn" (click)="logout()">
+          <i class="bi bi-box-arrow-right"></i>
+          Logout
+        </button>
+      </div>
+    </div>
+  </nav>
+</section>
+
+<!-- MOBILE / SECOND BAR -->
+<section class="main-section">
+  <nav class="navbar2 fixed-top">
+    <div class="title-wrapper">
+      <h6 class="title-text">Telcovas</h6>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 10px">
+      <div>
+        <img class="profile-img" src="assets/images/TopBarImage.jpg" alt="Profile" />
+      </div>
+      <div>
+        <p class="text-white font-bold m-0">{{ userName }}</p>
+      </div>
+      <div>
+        <button class="menu-icon2" (click)="toggleFullScreenMenu()">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- FULLSCREEN MENU -->
+  <div class="fullscreen-menu" *ngIf="isFullScreenMenuVisible">
+    <div class="fullscreen-header">
+      <h5>Menu</h5>
+      <button class="close-btn" (click)="toggleFullScreenMenu()">✖</button>
+    </div>
+
+    <ul class="fullscreen-menu-list">
+      <!-- PROJECT -->
+      <li *ngFor="let project of menuItems" [class.active]="project.isActive">
+        <!-- PROJECT HEADER -->
+        <div class="menu-title" (click)="toggleProject(project)">
+          <!-- ICON (supports URL image OR css class) -->
+          <ng-container *ngIf="!isImageIcon(project.icon); else projectImgIcon">
+            <i [class]="project.icon" class="menu-icon"></i>
+          </ng-container>
+          <ng-template #projectImgIcon>
+            <img [src]="project.icon" class="menu-icon-img" alt="icon" />
+          </ng-template>
+
+          <span>{{ project.label }}</span>
+
+          <mat-icon
+            class="arrow"
+            *ngIf="project.children?.length && !isCollapsed"
+            [style.transform]="project.open ? 'rotate(90deg)' : 'rotate(0deg)'"
+          >
+            <i class="bi bi-caret-right-fill"></i>
+          </mat-icon>
+        </div>
+
+        <!-- PARENTS -->
+        <ul *ngIf="project.open" class="submenu">
+          <li *ngFor="let parent of project.children">
+            <!-- PARENT WITH CHILDREN -->
+            <div
+              class="menu-title"
+              *ngIf="parent.children?.length"
+              (click)="toggleParent(parent)"
+            >
+              <!-- ICON (supports URL image OR css class) -->
+              <ng-container *ngIf="!isImageIcon(parent.icon); else parentImgIcon">
+                <i [class]="parent.icon" class="menu-icon"></i>
+              </ng-container>
+              <ng-template #parentImgIcon>
+                <img [src]="parent.icon" class="menu-icon-img" alt="icon" />
+              </ng-template>
+
+              <span>{{ parent.label }}</span>
+
+              <mat-icon
+                class="arrow"
+                *ngIf="parent.children?.length && !isCollapsed"
+                [style.transform]="parent.open ? 'rotate(90deg)' : 'rotate(0deg)'"
+              >
+                <i class="bi bi-caret-right-fill"></i>
+              </mat-icon>
+            </div>
+
+            <!-- PARENT WITHOUT CHILDREN (DIRECT LINK) -->
+            <a
+              *ngIf="!parent.children?.length && parent.link"
+              class="menu-title"
+              (click)="selectChild(parent, project, false)"
+            >
+              <ng-container *ngIf="!isImageIcon(parent.icon); else parentImgIcon2">
+                <i [class]="parent.icon" class="menu-icon"></i>
+              </ng-container>
+              <ng-template #parentImgIcon2>
+                <img [src]="parent.icon" class="menu-icon-img" alt="icon" />
+              </ng-template>
+
+              <span>{{ parent.label }}</span>
+            </a>
+
+            <!-- CHILD MENUS -->
+            <ul *ngIf="parent.children?.length && parent.open" class="submenu">
+              <li *ngFor="let child of parent.children">
+                <a class="child-item" (click)="selectChild(child, project, true)">
+                  {{ child.label }}
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
